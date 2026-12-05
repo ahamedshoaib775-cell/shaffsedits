@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Meta Ads Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one narrow column, three "pages" matching the PDF (1/3, 2/3, 3/3), numbered section heads, ink + blue palette */
+:root {
+  /* Shaff Edits brand: Deep Black 40%, Pure White 30%, Lime Green 15%, Electric Blue 15% */
+  --black: #000000;
+  --white: #ffffff;
+  --lime: #aeff00;
+  --blue: #2641ff;
+  --bg: var(--black);
+  --on-bg: var(--white);
+  --on-bg-muted: #b8b8b8;
+  --surface: var(--white);
+  --ink: var(--black);
+  --muted: #4d4d4d;
+  --line: #d6d6d6;
+  --accent: var(--blue);
+  --accent-ink: var(--white);
+  --accent-soft: #e9ecff;
+  --note: var(--lime);
+  --note-ink: var(--black);
+  --bad: #d4002a;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--on-bg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.brand { font: 600 12px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--lime); }
+.intro h1 { font: 700 clamp(28px, 6vw, 40px)/1.1 var(--font-display); margin: 8px 0 8px; text-wrap: balance; }
+.intro p { color: var(--on-bg-muted); margin: 0; max-width: 60ch; }
+.page { --bg: #f2f2f2; color: var(--ink); background: var(--surface); border: 1px solid var(--surface); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 26px; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.page-head h2 { font: 700 24px/1.15 var(--font-display); margin: 0 0 4px; }
+.page-head p { margin: 0; color: var(--muted); font-size: 14px; }
+.count { font: 600 13px var(--font-display); color: var(--black); background: var(--lime); padding: 5px 10px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+fieldset.sec { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.sec > legend { padding: 0; display: flex; align-items: baseline; gap: 10px; font: 600 17px var(--font-display); margin-bottom: 4px; }
+.sec > legend .n { font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.sec .sub { margin: -6px 0 0; color: var(--muted); font-size: 13.5px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+label, .lbl { font-weight: 500; font-size: 14px; }
+.hint { color: var(--muted); font-weight: 400; }
+input[type=text], input[type=url], input[type=tel], input[type=date], textarea, select {
+  width: 100%; font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0;
+}
+textarea { min-height: 92px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, .choice input:focus-visible + span {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice span { display: inline-block; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 14px; }
+.choice input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.ranks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rank { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); min-width: 0; }
+.rank select { width: 64px; flex: none; padding: 6px 8px; }
+.rank label { font-size: 14px; flex: 1; min-width: 0; }
+.rank.dup { border-color: var(--bad); }
+.msg { color: var(--bad); font-size: 13px; min-height: 1em; margin: 0; }
+.note { background: var(--note); color: var(--note-ink); border-radius: 10px; padding: 14px 16px; font-size: 14px; }
+.note strong { display: block; font: 700 15px var(--font-display); margin-bottom: 4px; }
+.note p { margin: 0 0 6px; } .note p:last-child { margin: 0; }
+.budget { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--black); border-color: var(--black); }
+.budget b { font: 700 32px var(--font-display); font-variant-numeric: tabular-nums; color: var(--lime); }
+.budget span { color: #cfcfcf; font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button { font: 600 15px var(--font-body); border-radius: 10px; padding: 12px 20px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+button.ghost { background: transparent; color: var(--accent); }
+a.btn { display: inline-block; font: 600 15px var(--font-body); text-decoration: none; border-radius: 10px; padding: 13px 22px; background: var(--lime); color: var(--black); border: 1px solid var(--black); }
+a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#out { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; min-height: 260px; }
+.status { color: var(--muted); font-size: 13px; }
+@media (max-width: 560px) { .grid, .ranks { grid-template-columns: minmax(0, 1fr); } .page { padding: 16px; } }
+@media (prefers-reduced-motion: no-preference) { button { transition: filter .15s; } button:hover { filter: brightness(1.08); } }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <div class="brand">Shaff Edits</div>
+    <h1>Meta Ads Brief</h1>
+    <p>Fill what you can. We will refine the rest together. When you finish, copy the brief at the bottom and send it to Shaff Edits.</p>
+  </header>
+
+  <form id="brief" novalidate>
+    <div class="wrap" style="gap:20px">
+
+      <!-- PAGE 1 -->
+      <section class="page" aria-labelledby="p1">
+        <div class="page-head">
+          <div><h2 id="p1">Goals &amp; audience</h2><p>Fill what you can. We will refine the rest together.</p></div>
+          <span class="count">1 / 3</span>
+        </div>
+
+        <fieldset class="sec">
+          <legend><span class="n">01</span> Your business</legend>
+          <div class="grid">
+            <div class="field"><label for="biz">Business name</label><input type="text" id="biz" name="Business name" autocomplete="organization"></div>
+            <div class="field"><label for="ig">Instagram handle / Facebook page</label><input type="text" id="ig" name="Instagram handle / Facebook page" placeholder="@yourbrand"></div>
+            <div class="field full"><label for="product">Product or service to promote</label><textarea id="product" name="Product or service to promote"></textarea></div>
+            <div class="field full"><label for="offer">Offer, price point and what makes you different</label><textarea id="offer" name="Offer, price point and what makes you different"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="sec">
+          <legend><span class="n">02</span> Your goals (rank by importance)</legend>
+          <p class="sub">Number each from 1 (most important) to 8 (least important).</p>
+          <div class="ranks" id="ranks"></div>
+          <p class="msg" id="rankMsg" role="status"></p>
+          <div class="field full"><label for="result">What result would make this month worth it? <span class="hint">(e.g. number of enquiries, cost per enquiry)</span></label><textarea id="result" name="Result that would make this month worth it"></textarea></div>
+        </fieldset>
+
+        <fieldset class="sec">
+          <legend><span class="n">03</span> Your customer</legend>
+          <div class="grid">
+            <div class="field"><label for="age">Age range</label><input type="text" id="age" name="Age range" placeholder="e.g. 22 to 40"></div>
+            <div class="field"><span class="lbl">Gender</span>
+              <div class="choices" role="radiogroup" aria-label="Gender">
+                <label class="choice"><input type="radio" name="Gender" value="Male"><span>Male</span></label>
+                <label class="choice"><input type="radio" name="Gender" value="Female"><span>Female</span></label>
+                <label class="choice"><input type="radio" name="Gender" value="All"><span>All</span></label>
+              </div></div>
+            <div class="field"><label for="loc">Locations and radius (km)</label><input type="text" id="loc" name="Locations and radius (km)" placeholder="e.g. Chennai, 15 km"></div>
+            <div class="field"><label for="lang">Languages your customers prefer</label><input type="text" id="lang" name="Languages" placeholder="e.g. Tamil, English"></div>
+            <div class="field full"><label for="ideal">Who is your ideal customer? <span class="hint">Interests, needs, common questions or objections</span></label><textarea id="ideal" name="Ideal customer"></textarea></div>
+            <div class="field full"><label for="avoid">Who should we not target?</label><textarea id="avoid" name="Who not to target"></textarea></div>
+          </div>
+        </fieldset>
+
+        <div class="note">
+          <strong>How we use your ranking.</strong>
+          <p>Your number 1 goal guides how we set up the campaign. The other rankings help us understand what else matters to you.</p>
+          <p>Followers cannot be bought as a direct result. We can drive profile visits; your page earns the follow.</p>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="page" aria-labelledby="p2">
+        <div class="page-head">
+          <div><h2 id="p2">Response &amp; key dates</h2><p>What happens after someone sees and taps your ad.</p></div>
+          <span class="count">2 / 3</span>
+        </div>
+
+        <fieldset class="sec">
+          <legend><span class="n">04</span> Where should people go?</legend>
+          <div class="field"><span class="lbl">Choose the main destination</span>
+            <div class="choices" role="radiogroup" aria-label="Main destination">
+              <label class="choice"><input type="radio" name="Main destination" value="WhatsApp"><span>WhatsApp</span></label>
+              <label class="choice"><input type="radio" name="Main destination" value="Instagram DM"><span>Instagram DM</span></label>
+              <label class="choice"><input type="radio" name="Main destination" value="Phone call"><span>Phone call</span></label>
+              <label class="choice"><input type="radio" name="Main destination" value="Instant lead form"><span>Instant lead form</span></label>
+              <label class="choice"><input type="radio" name="Main destination" value="Website"><span>Website</span></label>
+              <label class="choice"><input type="radio" name="Main destination" value="Instagram profile"><span>Instagram profile</span></label>
+            </div></div>
+          <div class="grid">
+            <div class="field"><label for="phone">WhatsApp / call number</label><input type="tel" id="phone" name="WhatsApp / call number" inputmode="tel" autocomplete="tel"></div>
+            <div class="field"><label for="url">Website or landing page URL</label><input type="url" id="url" name="Website or landing page URL" placeholder="https://"></div>
+            <div class="field"><label for="who">Who replies to enquiries?</label><input type="text" id="who" name="Who replies to enquiries"></div>
+            <div class="field"><label for="hours">Reply time and working hours</label><input type="text" id="hours" name="Reply time and working hours" placeholder="e.g. within 15 min, 10am to 8pm"></div>
+            <div class="field full"><label for="qual">Questions that separate a serious enquiry from a casual one</label><textarea id="qual" name="Qualifying questions"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="sec">
+          <legend><span class="n">05</span> Upcoming dates</legend>
+          <div class="field full"><label for="dates">Upcoming festivals, launches or sales dates and details</label><textarea id="dates" name="Upcoming dates"></textarea></div>
+        </fieldset>
+
+        <div class="note">
+          <strong>Speed matters.</strong>
+          <p>A strong ad can still fail if enquiries wait for hours. Please keep one person responsible for replies while the campaign is live, and tell us each week which enquiries were genuine.</p>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="page" aria-labelledby="p3">
+        <div class="page-head">
+          <div><h2 id="p3">Budget &amp; timeline</h2><p>Where we start, and how we grow from here.</p></div>
+          <span class="count">3 / 3</span>
+        </div>
+
+        <fieldset class="sec">
+          <legend><span class="n">06</span> Budget and timeline</legend>
+          <div class="field"><span class="lbl">Monthly campaign budget (confirmed)</span>
+            <div class="budget"><b>₹6,000</b><span>per month, confirmed</span></div></div>
+          <div class="field"><span class="lbl">Agency management fee</span>
+            <div class="choices" role="radiogroup" aria-label="Agency management fee">
+              <label class="choice"><input type="radio" name="Agency management fee" value="Included"><span>Included</span></label>
+              <label class="choice"><input type="radio" name="Agency management fee" value="Billed separately"><span>Billed separately</span></label>
+            </div></div>
+          <div class="grid">
+            <div class="field"><label for="start">Preferred start date</label><input type="date" id="start" name="Preferred start date"></div>
+            <div class="field"><label for="end">Preferred end date</label><input type="date" id="end" name="Preferred end date"></div>
+          </div>
+        </fieldset>
+
+        <div class="note">
+          <strong>Start small. Learn. Then scale.</strong>
+          <p>₹6,000 is a very small, experimental budget. It is a good starting point for learning and experimentation: testing audiences, creatives and messages to see what responds. Later, based on the results, we can scale the budget.</p>
+          <p>Results at this stage are indicative and not guaranteed.</p>
+        </div>
+      </section>
+
+      <section class="page" aria-labelledby="p4">
+        <div class="page-head">
+          <div><h2 id="p4">Next step</h2><p>Share the completed brief with Shaff Edits. We will review your answers and plan the first campaign together.</p></div>
+        </div>
+        <div class="actions">
+          <a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button type="submit" id="make" class="ghost">Preview brief</button>
+          <button type="button" class="ghost" id="reset">Clear form</button>
+        </div>
+        <div class="field" id="outWrap" hidden>
+          <label for="out">Your completed brief</label>
+          <textarea id="out" readonly></textarea>
+          <div class="actions"><button type="button" id="copy">Copy brief</button><span class="status" id="status" role="status"></span></div>
+        </div>
+      </section>
+    </div>
+  </form>
+</div>
+
+<script>
+(function () {
+  var goals = ["Enquiries / leads", "WhatsApp or Instagram messages", "Phone calls", "Product / service sales",
+               "Website visitors", "Instagram profile visits", "Brand awareness / reach", "Post engagement"];
+  var ranks = document.getElementById("ranks");
+  goals.forEach(function (g, i) {
+    var row = document.createElement("div"); row.className = "rank";
+    var sel = document.createElement("select"); sel.id = "rank" + i; sel.setAttribute("data-goal", g);
+    sel.innerHTML = '<option value="">–</option>' + [1,2,3,4,5,6,7,8].map(function (n) { return '<option value="' + n + '">' + n + '</option>'; }).join("");
+    var lab = document.createElement("label"); lab.htmlFor = sel.id; lab.textContent = g;
+    row.appendChild(sel); row.appendChild(lab); ranks.appendChild(row);
+    sel.addEventListener("change", checkRanks);
+  });
+  function checkRanks() {
+    var seen = {}, dup = false, sels = ranks.querySelectorAll("select");
+    sels.forEach(function (s) { if (s.value) seen[s.value] = (seen[s.value] || 0) + 1; });
+    sels.forEach(function (s) {
+      var d = s.value && seen[s.value] > 1; s.parentNode.classList.toggle("dup", !!d); if (d) dup = true;
+    });
+    document.getElementById("rankMsg").textContent = dup ? "Each number can be used once. Please give every goal a different rank." : "";
+    return !dup;
+  }
+  function val(id) { var e = document.getElementById(id); return e && e.value.trim() ? e.value.trim() : "-"; }
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : "-"; }
+  function build() {
+    var ranked = [].slice.call(ranks.querySelectorAll("select")).filter(function (s) { return s.value; })
+      .sort(function (a, b) { return a.value - b.value; })
+      .map(function (s) { return "  " + s.value + ". " + s.getAttribute("data-goal"); });
+    var L = [];
+    L.push("SHAFF EDITS META ADS BRIEF", "");
+    L.push("01 YOUR BUSINESS", "Business name: " + val("biz"), "Instagram / Facebook: " + val("ig"),
+      "Product or service: " + val("product"), "Offer, price, difference: " + val("offer"), "");
+    L.push("02 YOUR GOALS (1 = most important)");
+    L.push(ranked.length ? ranked.join("\n") : "  -");
+    L.push("Result that makes this month worth it: " + val("result"), "");
+    L.push("03 YOUR CUSTOMER", "Age range: " + val("age"), "Gender: " + radio("Gender"), "Locations and radius (km): " + val("loc"),
+      "Languages: " + val("lang"), "Ideal customer: " + val("ideal"), "Do not target: " + val("avoid"), "");
+    L.push("04 WHERE SHOULD PEOPLE GO?", "Main destination: " + radio("Main destination"), "WhatsApp / call number: " + val("phone"),
+      "Website / landing page: " + val("url"), "Who replies: " + val("who"), "Reply time and hours: " + val("hours"),
+      "Qualifying questions: " + val("qual"), "");
+    L.push("05 UPCOMING DATES", val("dates"), "");
+    L.push("06 BUDGET AND TIMELINE", "Monthly campaign budget: Rs 6,000 (confirmed)", "Agency management fee: " + radio("Agency management fee"),
+      "Start date: " + val("start"), "End date: " + val("end"));
+    return L.join("\n");
+  }
+  var form = document.getElementById("brief"), out = document.getElementById("out"), wrap = document.getElementById("outWrap"), status = document.getElementById("status");
+  // Shaff Edits WhatsApp number with country code, digits only (e.g. "919876543210"). Empty opens WhatsApp's contact picker.
+  var WA_NUMBER = "916369601308";
+  var wa = document.getElementById("wa");
+  function updateWa() { wa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(build()); }
+  form.addEventListener("input", updateWa);
+  form.addEventListener("change", updateWa);
+  wa.addEventListener("click", function (e) {
+    updateWa();
+    if (!checkRanks()) { e.preventDefault(); ranks.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  });
+  updateWa();
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!checkRanks()) { ranks.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    out.value = build(); wrap.hidden = false; status.textContent = "";
+    wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    form.reset(); checkRanks(); wrap.hidden = true; out.value = ""; window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    function fallback() { out.focus(); out.select(); status.textContent = "Text selected. Press copy on your device."; }
+    try {
+      navigator.clipboard.writeText(out.value).then(function () { status.textContent = "Copied. Send it to Shaff Edits."; }, fallback);
+    } catch (err) { fallback(); }
+  });
+})();
+</script>
+
+</html>
